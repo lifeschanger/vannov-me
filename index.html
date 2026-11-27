@@ -37,7 +37,7 @@
       background: var(--paper);
       color: var(--ink);
       font-family: Lato, sans-serif;
-      font-size: 1rem;
+      font-size: 1.0625rem;
       line-height: 1.5;
       overflow-x: clip;
     }
@@ -99,7 +99,7 @@
       background: transparent;
       color: var(--dim);
       font: inherit;
-      font-size: 1rem;
+      font-size: 1.0625rem;
       line-height: 1;
       min-width: 44px;
       min-height: 44px;
@@ -112,7 +112,8 @@
     html[lang="en"] .lang button[data-lang-btn="en"] { color: var(--ink); }
 
     .lang button:active,
-    .projects a:active { opacity: 0.72; }
+    .projects a:active,
+    .contact a:active { opacity: 0.72; }
 
     main {
       width: 100%;
@@ -123,8 +124,8 @@
     .who {
       margin: 0;
       padding: 1.75rem 1.25rem 1rem;
-      font-size: 2rem;
-      line-height: 1.2;
+      font-size: 2.125rem;
+      line-height: 1.15;
     }
 
     .portrait {
@@ -135,36 +136,38 @@
 
     .about { padding: 1.5rem 1.25rem 0; }
 
+    .about h2,
+    .work h2,
+    .contact h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      line-height: 1.25;
+    }
+
     .about p,
     .projects p { margin: 0; }
 
+    .about p { margin-top: 0.85rem; }
+
     .interests {
-      list-style: none;
-      margin: 1.25rem 0 0;
-      padding: 0;
+      margin: 0.85rem 0 0;
+      padding-left: 1.25rem;
+      list-style: disc;
     }
 
     .interests li {
       margin: 0;
-      padding: 0.7rem 0;
-      border-top: 1px solid var(--line);
+      padding: 0.28rem 0;
       font-size: 1.0625rem;
-      line-height: 1.4;
+      line-height: 1.45;
     }
-
-    .interests li:last-child { border-bottom: 1px solid var(--line); }
 
     .person { padding-bottom: 3rem; }
 
-    .work {
-      padding: 0 1.25rem max(3rem, env(safe-area-inset-bottom));
-    }
+    .work { padding: 0 1.25rem 0; }
 
-    .work h2 {
-      margin: 0 0 1rem;
-      font-size: 1.5rem;
-      line-height: 1.3;
-    }
+    .work h2,
+    .contact h2 { margin-bottom: 1rem; }
 
     .projects {
       display: flex;
@@ -187,65 +190,206 @@
     }
 
     .projects h3 {
-      margin: 1rem 0 0.5rem;
-      font-size: 1.25rem;
-      line-height: 1.3;
+      margin: 1rem 0 0.65rem;
+      font-size: 1.35rem;
+      line-height: 1.25;
     }
+
+    .projects p + p { margin-top: 0.75em; }
 
     .projects a {
       display: inline-flex;
       align-items: center;
       min-height: 44px;
-      margin-top: 0.75rem;
+      margin-top: 0.35rem;
     }
 
     .projects .banner {
       display: inline-block;
-      margin: 1rem 0 0;
+      margin-top: 1rem;
       padding: 0.4rem 0.75rem;
       border: 1px solid var(--sun);
       color: var(--sun);
-      font-size: 1rem;
+      font-size: 1.0625rem;
       line-height: 1.4;
       cursor: default;
+    }
+
+    .contact {
+      padding: 2.5rem 1.25rem max(3rem, env(safe-area-inset-bottom));
+    }
+
+    .contact ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .contact a {
+      display: flex;
+      align-items: center;
+      min-height: 4.75rem;
+      padding: 1.1rem 1.15rem;
+      border: 1px solid var(--line);
+      text-decoration: none;
+    }
+
+    .meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      min-width: 0;
+    }
+
+    .contact .name { font-size: 1.0625rem; color: var(--dim); }
+
+    .contact .addr {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: var(--sun);
+      text-underline-offset: 0.22em;
     }
 
     @media (min-width: 768px) {
       .who {
         padding: 2.5rem 2rem 1.5rem;
-        font-size: 3rem;
+        font-size: clamp(3rem, 1.4rem + 2.6vw, 4.25rem);
       }
 
       .person {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
         column-gap: 2.5rem;
-        align-items: start;
+        align-items: center;
         padding: 0 2rem 4rem;
       }
 
-      .about { padding: 0; }
+      .about {
+        container-type: inline-size;
+        padding: 0;
+      }
 
-      .work { padding: 0 2rem max(4rem, env(safe-area-inset-bottom)); }
+      .about h2 {
+        font-size: clamp(2rem, 1rem + 1.6vw, 2.75rem);
+      }
+
+      .about p,
+      .interests li {
+        font-size: clamp(1.25rem, 0.85rem + 0.7vw, 1.7rem);
+        line-height: 1.4;
+      }
+
+      .work { padding: 0 2rem; }
+
+      .work h2,
+      .contact h2 {
+        font-size: clamp(1.85rem, 1rem + 1.3vw, 2.5rem);
+      }
 
       .projects {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 1.5rem;
-        align-items: start;
+        align-items: stretch;
       }
+
+      .projects article {
+        display: flex;
+        flex-direction: column;
+        padding: 1.5rem;
+      }
+
+      .projects h3 { font-size: clamp(1.45rem, 1rem + 0.7vw, 1.85rem); }
+
+      .projects p {
+        font-size: clamp(1.125rem, 0.85rem + 0.45vw, 1.4rem);
+        line-height: 1.45;
+      }
+
+      .projects .banner { margin-top: auto; align-self: flex-start; }
+
+      .contact { padding: 3rem 2rem max(4rem, env(safe-area-inset-bottom)); }
+
+      .contact a { min-height: 6rem; padding: 1.35rem 1.5rem; }
+
+      .contact .addr { font-size: clamp(1.45rem, 0.7rem + 1.1vw, 2rem); }
+    }
+
+    @media (min-width: 64rem) {
+      main { max-width: 90rem; }
+
+      .who { font-size: clamp(3.5rem, 1rem + 3.2vw, 5.25rem); }
+
+      .person {
+        column-gap: clamp(2.5rem, 3vw, 4.5rem);
+        padding-bottom: clamp(4rem, 5vw, 6rem);
+      }
+
+      .about h2 { font-size: clamp(2.35rem, 0.6rem + 2.2vw, 3.5rem); }
+
+      .about p,
+      .interests li {
+        font-size: clamp(1.45rem, 0.45rem + 1.2vw, 2.2rem);
+        line-height: 1.4;
+      }
+
+      .work h2,
+      .contact h2 { font-size: clamp(2rem, 0.8rem + 1.5vw, 3rem); }
+
+      .mark { height: clamp(5.5rem, 3.5rem + 2vw, 8rem); }
+
+      .projects { gap: 1.75rem; }
+
+      .projects article { padding: clamp(1.5rem, 1rem + 1vw, 2.25rem); }
+
+      .projects h3 { font-size: clamp(1.6rem, 0.7rem + 1.1vw, 2.35rem); }
+
+      .projects p {
+        font-size: clamp(1.2rem, 0.55rem + 0.8vw, 1.7rem);
+      }
+
+      .projects .banner { font-size: clamp(1.125rem, 0.7rem + 0.5vw, 1.45rem); }
+
+      .contact a {
+        min-height: clamp(6.5rem, 5rem + 3vw, 9rem);
+        padding: 1.5rem 1.75rem;
+      }
+
+      .contact .name { font-size: clamp(1.15rem, 0.7rem + 0.55vw, 1.5rem); }
+
+      .contact .addr { font-size: clamp(1.7rem, 0.4rem + 1.6vw, 2.75rem); }
+    }
+
+    @media (min-width: 90rem) {
+      main { max-width: 100rem; }
+
+      .person {
+        grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
+        padding-inline: clamp(2rem, 3vw, 4rem);
+      }
+
+      .work,
+      .who,
+      .contact { padding-inline: clamp(2rem, 3vw, 4rem); }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
 
       .lang button,
-      .projects a { transition: none; }
+      .projects a,
+      .contact a { transition: none; }
     }
 
     @media (prefers-reduced-motion: no-preference) {
       .lang button,
-      .projects a { transition: color 120ms ease-out, opacity 120ms ease-out; }
+      .projects a,
+      .contact a { transition: color 120ms ease-out, opacity 120ms ease-out; }
     }
   </style>
   <script>
@@ -293,9 +437,10 @@
       <span lang="ru">Владислав Ваннов</span><span lang="en">Vladislav Vannov</span>
     </h1>
 
-    <section class="person">
+    <section class="person" aria-labelledby="about-title">
       <img class="portrait" id="portrait" src="assets/vladislav.jpg" width="748" height="926" alt="Портрет Владислава">
       <div class="about">
+        <h2 id="about-title"><span lang="ru">Обо мне</span><span lang="en">About</span></h2>
         <p><span lang="ru">Работаю в IT.</span><span lang="en">I work in IT.</span></p>
         <ul class="interests">
           <li><span lang="ru">Медитация в традиции тибетского буддизма.</span><span lang="en">Meditation in the Tibetan Buddhist tradition.</span></li>
@@ -313,16 +458,32 @@
         <article>
           <img class="mark" src="assets/logo-symbol-light.svg" width="1200" height="1155" alt="">
           <h3>Study Oneself</h3>
-          <p><span lang="ru">Медитация для начинающих и осознанный образ жизни. Реальные практические советы по изменению себя.</span><span lang="en">Meditation for beginners and a mindful way of living. Practical advice for changing yourself.</span></p>
+          <p><span lang="ru">Медитация для начинающих и осознанный образ жизни. Как начать заниматься самому.</span><span lang="en">Meditation for beginners and a mindful way of living. How to start on your own.</span></p>
+          <p><span lang="ru">Сон, спокойствие, привычки. Реальные практические советы по изменению себя и гармония с окружающим миром.</span><span lang="en">Sleep, calm, habits. Practical advice for changing yourself, in harmony with the world around you.</span></p>
           <p><a lang="ru" href="https://lifeschanger.github.io/studyoneself-site-ru/">Сайт Study Oneself →</a><a lang="en" href="https://lifeschanger.github.io/studyoneself-site-en/">Study Oneself site →</a></p>
         </article>
         <article>
           <img class="mark" src="assets/yinyum-icon.svg" width="420" height="420" alt="">
           <h3>YinYum</h3>
-          <p><span lang="ru">Мобильное приложение: персональный гид по еде. Китайская традиция и Аюрведа, без медицинских советов.</span><span lang="en">A mobile app: a personal guide to food. The Chinese tradition and Ayurveda, without medical advice.</span></p>
+          <p><span lang="ru">Мобильное приложение: персональный гид по еде. Короткое интервью смотрит на пищеварение, сон и самочувствие.</span><span lang="en">A mobile app: a personal guide to food. A short interview looks at digestion, sleep, and how you feel.</span></p>
+          <p><span lang="ru">Два режима: что поесть сегодня — с учётом погоды и состояния — и выбор блюд по фото меню. Китайская традиция и Аюрведа, без диагнозов и лечения.</span><span lang="en">Two modes: what to eat today, taking the weather and how you feel into account, and choosing dishes from a photo of a menu. The Chinese tradition and Ayurveda, without diagnoses or treatment.</span></p>
           <p class="banner"><span lang="ru">В разработке</span><span lang="en">In development</span></p>
         </article>
       </div>
+    </section>
+
+    <section class="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title"><span lang="ru">Контакты</span><span lang="en">Contact</span></h2>
+      <ul>
+        <li>
+          <a href="mailto:vannov@gmail.com">
+            <span class="meta">
+              <span class="name"><span lang="ru">Почта</span><span lang="en">Email</span></span>
+              <span class="addr">vannov@gmail.com</span>
+            </span>
+          </a>
+        </li>
+      </ul>
     </section>
   </main>
 
